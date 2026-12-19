@@ -88,8 +88,6 @@ export type AfterSpec = SiteContent & {
   featured?: { index: number; label: string };
   /** A real photograph for the hero, served from /public. Licensed for commercial use. */
   photo?: { src: string; alt: string };
-  /** Figures set as a statement, for layouts that show proof instead of a photo. */
-  proof?: { title: string; meta: string }[];
 };
 
 export type Project = {
@@ -178,8 +176,8 @@ export const projects: Project[] = [
     id: "002",
     sector: "Salud dental",
     premise: "Una clínica que da confianza en persona y la pierde en la primera pantalla.",
-    moves: ["Agenda en línea, sin llamar", "Precios de tratamientos a la vista", "Confianza antes que promociones"],
-    direction: "Menta, pino y esquinas blandas. Un consultorio luminoso, limpio sin ser frío.",
+    moves: ["Confianza antes que promociones", "Precios de tratamientos a la vista", "Agenda en línea, sin llamar"],
+    direction: "Blanco clínico y azul petróleo. Una consulta real en portada: seria, sin ser fría.",
     before: {
       flavor: "promo",
       brand: "Norte Dental",
@@ -198,12 +196,17 @@ export const projects: Project[] = [
       brand: "Norte Dental",
       nav: ["Tratamientos", "Especialistas", "Precios", "Contacto", "Agendar cita"],
       kicker: "Clínica dental · San Isidro",
-      headline: "Una cita. Sin sala de espera.",
-      highlight: "Sin sala de espera.",
-      sub: "Odontología general y especializada. Agendas en línea y te atendemos a la hora que elegiste.",
+      headline: "Te explicamos todo antes de tocar un diente.",
+      highlight: "antes de tocar un diente.",
+      sub: "Ves tu radiografía en pantalla y te damos el presupuesto por escrito, sin sorpresas. Ortodoncia, implantes y odontología general.",
       cta: "Agendar evaluación",
       secondaryCta: "Ver tratamientos",
       badge: "Próxima cita libre · Hoy 16:30",
+      /** The hero photograph: a real consultation. Unsplash License, by Caroline LM. */
+      photo: {
+        src: "/work/norte-dental-consulta.jpg",
+        alt: "Un dentista le muestra a su paciente la radiografía en la pantalla",
+      },
       /** In this layout the items are treatments, with their price. */
       items: [
         { title: "Evaluación", meta: "S/ 60" },
@@ -215,14 +218,15 @@ export const projects: Project[] = [
       art: {
         layout: "clinic",
         display: "grotesk",
-        radius: "14px",
+        /* Clinical white and petrol blue, square-ish corners: a practice, not an app. */
+        radius: "6px",
         palette: {
-          bg: "#edf6f2",
-          surface: "#ffffff",
-          fg: "#0c2b26",
-          muted: "#5b7c75",
-          line: "#d2e6df",
-          accent: "#0a8f6f",
+          bg: "#ffffff",
+          surface: "#f1f5f6",
+          fg: "#10242c",
+          muted: "#5a6c73",
+          line: "#dde5e8",
+          accent: "#155e75",
           accentFg: "#ffffff",
         },
       },
@@ -230,10 +234,10 @@ export const projects: Project[] = [
   },
   {
     id: "003",
-    sector: "Servicios profesionales",
-    premise: "Un estudio serio que online se ve exactamente igual que su competencia.",
-    moves: ["Una promesa con fecha", "Cifras en lugar de adjetivos", "Precios desde, sin cotizar"],
-    direction: "Papel hueso, tinta marina y oro viejo. Se lee como un estado financiero.",
+    sector: "Estudio contable",
+    premise: "Un estudio contable serio que online se ve igual que su competencia.",
+    moves: ["El miedo del cliente, en el titular", "Confianza en una línea", "Precios desde, sin cotizar"],
+    direction: "Papel hueso, tinta marina y oro viejo. Un contador de verdad en portada: serio y cercano.",
     before: {
       flavor: "corporate",
       brand: "Arenas & Co.",
@@ -252,25 +256,26 @@ export const projects: Project[] = [
       brand: "Arenas & Co.",
       nav: ["Servicios", "Equipo", "Clientes", "Contacto", "Agenda una reunión"],
       kicker: "Estudio contable · San Isidro",
-      headline: "Cerramos tu mes el día 5.",
-      highlight: "el día 5.",
-      sub: "Contabilidad, tributos y planilla para empresas de 10 a 200 personas.",
-      cta: "Agenda 20 min con un socio",
+      /* A no-break space before SUNAT: it must never end up alone on a line. */
+      headline: "Tu contabilidad al día. Sin multas de\u00a0SUNAT.",
+      highlight: "Sin multas de\u00a0SUNAT.",
+      sub: "Contabilidad, tributos y planilla para mypes, pymes y emprendedores. Te respondemos en 24 horas, en persona o por videollamada.",
+      cta: "Habla con un contador",
       secondaryCta: "Ver servicios",
+      /** The hero photograph: the accountant, at work. Unsplash License. */
+      photo: {
+        src: "/work/arenas-cliente.jpg",
+        alt: "Un contador del estudio conversa con un cliente en su escritorio",
+      },
       /** In this layout the items are the services, with their price. */
       items: [
         { title: "Contabilidad mensual", meta: "desde S/ 450" },
+        { title: "Tributos y SUNAT", meta: "desde S/ 250" },
         { title: "Planilla, por trabajador", meta: "S/ 15" },
-        { title: "Declaración anual", meta: "desde S/ 350" },
       ],
       featured: { index: 0, label: "Más pedido" },
-      /** The proof, set as a statement beside the headline. */
-      proof: [
-        { title: "Empresas que llevamos", meta: "140" },
-        { title: "Respuesta a cualquier consulta", meta: "24 h" },
-        { title: "Multas de SUNAT a clientes", meta: "0" },
-      ],
-      footnote: "Contadores desde 2004 · San Isidro, Lima",
+      /** The trust line every estudio carries: years, clients, credentials, how you are seen. */
+      footnote: "+20 años · 140 empresas · Contadores colegiados · Presencial o virtual",
       art: {
         layout: "ledger",
         display: "serif",
@@ -332,6 +337,11 @@ export const heroDemo: Project = {
     secondaryCta: "Ver horarios",
     featured: { index: 1, label: "Más elegido" },
     badge: "Hoy 07:00 · Quedan 3 cupos",
+    /** The hero photograph: the room, mid-class. Unsplash License, by Redd Francisco. */
+    photo: {
+      src: "/work/fuerza-box.jpg",
+      alt: "Barra cargada en el piso del box, con gente entrenando al fondo",
+    },
     /** In this layout the items are the plans: name, and price. */
     items: [
       { title: "8 clases al mes", meta: "S/ 180" },

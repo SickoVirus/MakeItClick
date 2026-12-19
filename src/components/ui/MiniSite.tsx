@@ -513,129 +513,15 @@ function PriceStrip({ spec, priceClassName }: { spec: AfterSpec; priceClassName?
 }
 
 /* --------------------------------------------------------------------------
-   Photographs, drawn rather than shot: no stock image to license, nothing to
-   download, and each still reads as the place — the job a hero photo does.
-   Ids are prefixed per scene, since several render on one page.
-   -------------------------------------------------------------------------- */
-
-function Grain({ id, opacity = 0.16 }: { id: string; opacity?: number }) {
-  return (
-    <>
-      <filter id={id}>
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0" />
-      </filter>
-      <rect width="100%" height="100%" filter={`url(#${id})`} opacity={opacity} />
-    </>
-  );
-}
-
-/** A gym: a loaded barbell on the platform under a rack, in warm low light. */
-function GymPhoto() {
-  return (
-    <svg viewBox="0 0 240 100" preserveAspectRatio="xMaxYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="gym-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2e2823" />
-          <stop offset="1" stopColor="#141210" />
-        </linearGradient>
-        <radialGradient id="gym-light" cx="0.74" cy="0.05" r="0.6">
-          <stop offset="0" stopColor="#9a7b5c" stopOpacity="0.8" />
-          <stop offset="1" stopColor="#9a7b5c" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="gym-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a251f" />
-          <stop offset="1" stopColor="#0e0d0c" />
-        </linearGradient>
-      </defs>
-      <rect width="240" height="100" fill="url(#gym-wall)" />
-      <rect width="240" height="100" fill="url(#gym-light)" />
-      {/* The rack, in shadow behind the bar: uprights, crossmember, J-hooks. */}
-      <g fill="#0c0b0a">
-        <rect x="150" y="8" width="3.4" height="76" />
-        <rect x="216" y="8" width="3.4" height="76" />
-        <rect x="150" y="8" width="69.4" height="2.6" />
-        <rect x="153.4" y="40" width="3.2" height="1.6" />
-        <rect x="212.8" y="40" width="3.2" height="1.6" />
-      </g>
-      <rect y="84" width="240" height="16" fill="url(#gym-floor)" />
-      <rect x="110" y="84" width="130" height="0.5" fill="#56493c" opacity="0.7" />
-      {/* Loaded bar: red 25 kg bumpers outside, black 10s inside, collars. */}
-      <rect x="126" y="68.6" width="114" height="1.6" fill="#b3aea4" />
-      <rect x="137" y="53" width="5.4" height="31" rx="1.2" fill="#c43b2b" />
-      <rect x="142.8" y="58.5" width="3.2" height="20" rx="0.9" fill="#1d1b19" />
-      <rect x="223" y="53" width="5.4" height="31" rx="1.2" fill="#c43b2b" />
-      <rect x="219.4" y="58.5" width="3.2" height="20" rx="0.9" fill="#1d1b19" />
-      <rect x="137.8" y="53.6" width="0.9" height="29.8" fill="#ee8467" opacity="0.55" />
-      <rect x="223.8" y="53.6" width="0.9" height="29.8" fill="#ee8467" opacity="0.55" />
-      <rect x="146.4" y="67.4" width="2" height="4" fill="#77736b" />
-      <rect x="217" y="67.4" width="2" height="4" fill="#77736b" />
-      {/* A kettlebell off to the side. */}
-      <circle cx="194" cy="88.6" r="4.6" fill="#0f0e0d" />
-      <path d="M190.4 85 a3.6 3.6 0 0 1 7.2 0" fill="none" stroke="#0f0e0d" strokeWidth="1.4" />
-      <Grain id="gym-grain" />
-    </svg>
-  );
-}
-
-/** A dental clinic: a bright treatment room, window light, chair and lamp. */
-function ClinicPhoto() {
-  return (
-    <svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="clinic-wall" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f6fbf9" />
-          <stop offset="1" stopColor="#d6e7e0" />
-        </linearGradient>
-        <linearGradient id="clinic-window" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#e3f1ec" />
-        </linearGradient>
-        <linearGradient id="clinic-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#cad9d2" />
-          <stop offset="1" stopColor="#b3c6bd" />
-        </linearGradient>
-        <linearGradient id="clinic-beam" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <rect width="120" height="100" fill="url(#clinic-wall)" />
-      {/* Window with blinds, and the light it throws. */}
-      <rect x="8" y="12" width="34" height="46" fill="url(#clinic-window)" stroke="#c3d6ce" strokeWidth="0.8" />
-      <g stroke="#d3e3dc" strokeWidth="0.5">
-        {[18, 24, 30, 36, 42, 48, 54].map((y) => (
-          <line key={y} x1="8" y1={y} x2="42" y2={y} />
-        ))}
-      </g>
-      <path d="M42 14 L95 76 L60 76 L42 58 Z" fill="url(#clinic-beam)" />
-      <rect y="76" width="120" height="24" fill="url(#clinic-floor)" />
-      {/* Cabinet against the wall. */}
-      <rect x="92" y="54" width="24" height="22" rx="1.5" fill="#ffffff" stroke="#c9dad3" strokeWidth="0.5" />
-      <line x1="104" y1="56" x2="104" y2="74" stroke="#c9dad3" strokeWidth="0.5" />
-      {/* Overhead lamp on its arm. */}
-      <path d="M66 0 L66 14 L80 24" fill="none" stroke="#9fb5ac" strokeWidth="1.2" />
-      <ellipse cx="82" cy="26" rx="6" ry="3" fill="#e8f2ee" stroke="#9fb5ac" strokeWidth="0.8" />
-      {/* The chair: pedestal, seat, backrest, headrest. */}
-      <ellipse cx="66" cy="80" rx="16" ry="2.4" fill="#0c2b26" opacity="0.12" />
-      <rect x="62" y="64" width="7" height="16" rx="1.5" fill="#c6d6cf" />
-      <path d="M44 62 C52 58 72 58 82 60 L84 66 C72 66 54 67 44 68 Z" fill="#0a8f6f" />
-      <path d="M44 62 C40 52 36 44 34 38 L39 36 C42 43 46 52 50 60 Z" fill="#0b7d61" />
-      <rect x="31" y="31" width="9" height="6" rx="3" fill="#0b7d61" transform="rotate(-25 31 31)" />
-      <path d="M82 60 C88 62 92 66 94 72 L90 73 C88 68 85 65 82 64 Z" fill="#0b7d61" />
-      <Grain id="clinic-grain" opacity={0.07} />
-    </svg>
-  );
-}
-
-/* --------------------------------------------------------------------------
-   The four sites.
+   The four sites. Each hero uses a real, licensed photograph (`spec.photo`,
+   served from /public).
    -------------------------------------------------------------------------- */
 
 /**
- * Cevichería. White plaster, Pacific blue and ají amarillo. Text on the bone, the real photograph of
- * the house ceviche on the right half — a restaurant sells with the plate — and the carta with its prices on
- * the one wine-coloured band at the foot.
+ * Cevichería. White plaster, Pacific blue and ají amarillo. The copy on the
+ * left, the real photograph of the house ceviche on the right half — a
+ * restaurant sells with the plate — and the carta with its prices on the one
+ * deep-blue band at the foot.
  */
 function AfterMenu({ spec }: { spec: AfterSpec }) {
   return (
@@ -698,10 +584,21 @@ function AfterPoster({ spec }: { spec: AfterSpec }) {
         }
       />
       <div className="relative flex flex-1 items-center overflow-hidden">
-        <GymPhoto />
+        {/* The photo sits right of the copy, so the plates never run behind the headline. */}
+        {spec.photo ? (
+          <div className="absolute inset-y-0 right-0 w-[70%]">
+            <Image
+              src={spec.photo.src}
+              alt={spec.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 45vw, 70vw"
+              className="object-cover object-[50%_55%]"
+            />
+          </div>
+        ) : null}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,var(--s-bg)_8%,color-mix(in_srgb,var(--s-bg)_70%,transparent)_45%,transparent_75%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,var(--s-bg)_30%,color-mix(in_srgb,var(--s-bg)_75%,transparent)_45%,transparent_70%)]"
         />
         <HeroCopy
           spec={spec}
@@ -717,51 +614,63 @@ function AfterPoster({ spec }: { spec: AfterSpec }) {
 }
 
 /**
- * Dental clinic. Ice mint and soft corners. The copy on the left, the bright
- * treatment room in a rounded frame on the right, the next free appointment
- * pinned to it, and treatment prices — not promotions — at the foot.
+ * Dental clinic. Clinical white and petrol blue. The copy on the left; on the
+ * right, edge to edge, a real consultation — the dentist showing the patient
+ * the X-ray, which is the promise of the headline — with the next free
+ * appointment pinned to it, and treatment prices, not promotions, below.
  */
 function AfterClinic({ spec }: { spec: AfterSpec }) {
+  const [first, ...rest] = spec.brand.split(" ");
+
   return (
     <div className="flex h-full w-full flex-col">
       <SiteHeader
         spec={spec}
+        className="border-b border-[var(--s-line)]"
         logo={
-          <p className="flex items-center gap-[1.2cqw] text-[2.3cqw] font-semibold tracking-[-0.02em] [font-family:var(--s-display)]">
-            <span aria-hidden="true" className="block h-[2.4cqw] w-[2.4cqw] rounded-full bg-[var(--s-accent)]" />
-            {spec.brand}
+          <p className="text-[2.3cqw] leading-none tracking-[-0.02em] [font-family:var(--s-display)]">
+            <span className="font-bold text-[var(--s-accent)]">{first}</span>{" "}
+            <span className="font-medium">{rest.join(" ")}</span>
           </p>
         }
       />
-      <div className="flex flex-1 items-center gap-[3.4cqw] px-[4cqw] pb-[3cqw]">
-        <HeroCopy
-          spec={spec}
-          className="flex-[1.05]"
-          headlineClassName="text-[5.4cqw] leading-[1.02] font-semibold tracking-[-0.035em]"
-        />
-        <div
-          className="relative h-full max-h-[44cqw] flex-1 self-center overflow-hidden"
-          style={{ borderRadius: "calc(var(--s-radius) * 1.4)" }}
-        >
-          <ClinicPhoto />
-          <LiveBadge text={spec.badge} className="right-[2cqw] bottom-[2cqw]" />
+      <div className="flex flex-1">
+        <div className="flex flex-[1.05] items-center px-[4cqw] py-[2.6cqw]">
+          <HeroCopy
+            spec={spec}
+            headlineClassName="text-[4.9cqw] leading-[1.04] font-semibold tracking-[-0.035em]"
+            subClassName="max-w-[42cqw]"
+          />
+        </div>
+        <div className="relative flex-1 overflow-hidden">
+          {spec.photo ? (
+            <Image
+              src={spec.photo.src}
+              alt={spec.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 30vw, 45vw"
+              className="object-cover object-[55%_40%]"
+            />
+          ) : null}
+          <LiveBadge text={spec.badge} className="bottom-[2.4cqw] left-[2.4cqw]" />
         </div>
       </div>
-      <PriceStrip spec={spec} priceClassName="font-semibold tracking-[-0.02em]" />
+      <div className="border-t border-[var(--s-line)]">
+        <PriceStrip spec={spec} priceClassName="font-semibold tracking-[-0.02em]" />
+      </div>
     </div>
   );
 }
 
 /**
- * Accounting firm. Bone paper, marine ink, old gold: the hero's picture is
- * the statement the firm would hand you — figures on dotted leaders, the
- * accountant's double rule under the one that matters — and the services
- * carry a "desde" price, so no one has to ask for a quote to start.
+ * Accounting firm for mypes and pymes. Bone paper, marine ink, old gold, and
+ * the double rule of a ledger under the header. The copy names the client's
+ * real fear (SUNAT), the trust line under the buttons carries what every
+ * estudio leads with — years, clients, credentials — and the right half is an
+ * accountant at his desk: a person, not a meeting room. Below, the services
+ * people actually hire, each with a "desde" price.
  */
 function AfterLedger({ spec }: { spec: AfterSpec }) {
-  const proof = spec.proof ?? [];
-  const lastIndex = proof.length - 1;
-
   return (
     <div className="flex h-full w-full flex-col">
       <SiteHeader
@@ -775,43 +684,24 @@ function AfterLedger({ spec }: { spec: AfterSpec }) {
         <span className="mt-[0.4cqw] block h-px bg-[var(--s-fg)]" />
       </div>
 
-      <div className="flex flex-1 items-center gap-[4.4cqw] px-[4cqw] py-[2.6cqw]">
-        <HeroCopy
-          spec={spec}
-          className="flex-[1.1]"
-          headlineClassName="text-[5.8cqw] leading-[0.98] tracking-[-0.01em]"
-          subClassName="max-w-[36cqw]"
-        />
-
-        <div className="flex-1 self-center">
-          <div className="flex items-baseline justify-between border-b border-[var(--s-fg)] pb-[0.8cqw] text-[1.15cqw] tracking-[0.16em] uppercase">
-            <span>Resumen</span>
-            <span className="text-[var(--s-muted)]">2025</span>
-          </div>
-          {proof.map((item, index) => (
-            <div
-              key={item.title}
-              className={cn(
-                "flex items-baseline gap-[1cqw] py-[1.5cqw]",
-                index < lastIndex && "border-b border-[var(--s-line)]",
-              )}
-            >
-              <span className="text-[1.45cqw] leading-tight">{item.title}</span>
-              <span
-                aria-hidden="true"
-                className="min-w-[2cqw] flex-1 translate-y-[-0.3cqw] border-b border-dotted border-[var(--s-muted)]"
-              />
-              <span
-                className={cn(
-                  "text-[3cqw] leading-none tabular-nums [font-family:var(--s-display)]",
-                  index === lastIndex &&
-                    "border-b-[0.5cqw] border-double border-[var(--s-accent)] pb-[0.3cqw] text-[var(--s-accent)]",
-                )}
-              >
-                {item.meta}
-              </span>
-            </div>
-          ))}
+      <div className="flex flex-1">
+        <div className="flex flex-[1.05] items-center px-[4cqw] py-[2.6cqw]">
+          <HeroCopy
+            spec={spec}
+            headlineClassName="text-[5.4cqw] leading-[1] tracking-[-0.01em]"
+            subClassName="max-w-[40cqw]"
+          />
+        </div>
+        <div className="relative mt-[2cqw] mr-[4cqw] mb-[2.4cqw] flex-1 overflow-hidden">
+          {spec.photo ? (
+            <Image
+              src={spec.photo.src}
+              alt={spec.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 30vw, 45vw"
+              className="object-cover object-[50%_50%]"
+            />
+          ) : null}
         </div>
       </div>
 
