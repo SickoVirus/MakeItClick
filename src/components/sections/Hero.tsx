@@ -30,18 +30,18 @@ export function Hero() {
 
         {/* Four deliberate lines. The short second line is the point: the
             statement lands, stops, then starts again. Set, not wrapped. */}
-        <h1 lang="en" className="mt-10 font-display text-display font-semibold uppercase sm:mt-14">
+        <h1 className="mt-10 font-display text-display font-semibold uppercase sm:mt-14">
           <Reveal immediate as="span" variant="mask" className="block">
-            Your business
+            Tu negocio
           </Reveal>
           <Reveal immediate as="span" variant="mask" delay={70} className="block">
-            works.
+            funciona.
           </Reveal>
           <Reveal immediate as="span" variant="mask" delay={140} className="block">
-            Your website
+            Tu web
           </Reveal>
           <Reveal immediate as="span" variant="mask" delay={210} className="block">
-            should too
+            también
             {/* The one full stop that gets to be blue. */}
             <span className="text-blue">.</span>
           </Reveal>

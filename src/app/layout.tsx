@@ -97,10 +97,10 @@ const structuredData = {
   // Only accounts that exist: a social with no URL yet is simply left out.
   sameAs: socials.flatMap((social) => (social.href ? [social.href] : [])),
   serviceType: [
-    "Web design",
-    "Website redesign",
-    "UX/UI design",
-    "Frontend development",
+    "Diseño web",
+    "Rediseño web",
+    "Diseño UX/UI",
+    "Desarrollo frontend",
   ],
 };
 

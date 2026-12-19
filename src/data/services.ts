@@ -9,13 +9,13 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "01",
-    title: "Web Design",
+    title: "Diseño web",
     body: "Diseñamos la web desde cero cuando no hay nada que rescatar.",
     includes: ["Arquitectura", "Dirección visual", "Sistema de diseño"],
   },
   {
     id: "02",
-    title: "Website Redesign",
+    title: "Rediseño web",
     body: "Tu negocio ya funciona. Rehacemos la parte que no.",
     includes: ["Auditoría", "Nueva estructura", "Migración"],
   },
@@ -27,7 +27,7 @@ export const services: Service[] = [
   },
   {
     id: "04",
-    title: "Frontend Development",
+    title: "Desarrollo frontend",
     body: "Construimos lo que diseñamos. Rápido, accesible, tuyo.",
     includes: ["Next.js", "Responsive", "Velocidad"],
   },

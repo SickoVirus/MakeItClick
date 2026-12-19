@@ -42,9 +42,8 @@ export function WhyItClicks() {
 
   return (
     <Section index="06" label="Principios" counter="05 principios">
-      {/* The section's name is brand vocabulary, so it stays English. */}
-      <Reveal variant="mask" as="h2" lang="en" className="max-w-3xl font-display text-headline font-semibold uppercase">
-        Why it clicks<span className="text-blue">.</span>
+      <Reveal variant="mask" as="h2" className="max-w-3xl font-display text-headline font-semibold uppercase">
+        Por qué hace click<span className="text-blue">.</span>
       </Reveal>
       <Reveal delay={120}>
         <p className="mt-6 max-w-md text-sub text-grey text-balance">

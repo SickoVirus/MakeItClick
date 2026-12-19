@@ -9,19 +9,19 @@ export type Step = {
 export const process: Step[] = [
   {
     id: "01",
-    title: "Look",
+    title: "Mirar",
     body: "Entramos a tu web como entra un cliente. Anotamos dónde se pierde.",
     output: "Diagnóstico",
   },
   {
     id: "02",
-    title: "Think",
+    title: "Pensar",
     body: "Replanteamos estructura, jerarquía y el camino hasta la acción.",
     output: "Arquitectura",
   },
   {
     id: "03",
-    title: "Make",
+    title: "Hacer",
     body: "Diseñamos y construimos la nueva experiencia, pantalla por pantalla.",
     output: "Diseño + código",
   },

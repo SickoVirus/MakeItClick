@@ -17,7 +17,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Make It Click — Your business works. Your website should too.";
+export const alt = "Make It Click — Tu negocio funciona. Tu web también.";
 
 /* Satori renders outside the page, so it cannot read the CSS tokens. These
    mirror them by hand — keep in sync with the @theme block in globals.css.
@@ -29,7 +29,7 @@ const ON_BLUE = "#FFFFFF"; /* --color-on-blue */
 const GREY = "#8A8A8A"; /* --color-grey-dark */
 const LINE = "#232323"; /* --color-line-dark */
 
-const STATEMENT = ["Your business", "works.", "Your website", "should too"];
+const STATEMENT = ["Tu negocio", "funciona.", "Tu web", "también"];
 const KICKER = ["Make It Click", "Diseño y rediseño web"];
 const VALUE = "Rediseñamos webs de negocios que merecen una presencia digital a su altura.";
 const CTA = "Envía tu web →";

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  *
  * This is the only place blue takes a whole surface, and it earns it: it is
  * the hinge between the problem and the proof, and it is where the content
- * series ("this doesn't click", "one click fix") gets said out loud instead
+ * series ("esto no hace click", "arreglo en un click") gets said out loud instead
  * of being explained.
  *
  * Kept austere — flat colour, square corners, no shadow, no gradient, and
@@ -17,15 +17,15 @@ import { useEffect, useRef, useState } from "react";
  *  - a visible pause control (WCAG 2.2.2 — touch has no hover to lean on);
  *  - hover or focus inside the band holds it still while it is being read;
  *  - it stops entirely while offscreen, where moving costs and gives nothing.
- * The phrases are English brand vocabulary; the control speaks Spanish.
+ * The phrases are in Spanish; only the brand name, "Make it click", stays English.
  */
 
 const PHRASES = [
-  "This doesn’t click",
+  "Esto no hace click",
   "Make it click",
-  "One click fix",
-  "3 things we’d change",
-  "Why it clicks",
+  "Arreglo en un click",
+  "3 cosas que cambiaríamos",
+  "Por qué hace click",
 ];
 
 function Run({ hidden }: { hidden?: boolean }) {
@@ -79,7 +79,6 @@ export function Marquee() {
     <section
       ref={bandRef}
       aria-label="Make It Click"
-      lang="en"
       data-running={!paused && onscreen}
       className="marquee relative overflow-hidden border-y border-blue bg-blue py-5 text-on-blue sm:py-7"
     >

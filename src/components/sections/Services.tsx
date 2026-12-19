@@ -33,7 +33,7 @@ export function Services() {
                 {service.id}
               </p>
 
-              <h3 lang="en" className="font-display text-title font-semibold tracking-[-0.03em] md:col-span-5">
+              <h3 className="font-display text-title font-semibold tracking-[-0.03em] md:col-span-5">
                 {service.title}
               </h3>
 

@@ -28,8 +28,8 @@ function resolveSiteUrl() {
 export const site = {
   name: "Make It Click",
   wordmark: "MAKE IT CLICK",
-  tagline: "Make your website worth the click.",
-  statement: ["Your business works.", "Your website should too."],
+  tagline: "Que tu web valga el click.",
+  statement: ["Tu negocio funciona.", "Tu web también."],
   valueProp:
     "Rediseñamos webs de negocios que merecen una presencia digital a su altura.",
   url: resolveSiteUrl(),

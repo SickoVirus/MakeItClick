@@ -34,9 +34,8 @@ export function Process() {
                   {step.id}
                 </p>
 
-                {/* Look → Click is the brand's own vocabulary; it stays English. */}
+                {/* Mirar → Click: the last step ends on the brand's own word. */}
                 <h3
-                  lang="en"
                   className={cn(
                     "mt-6 font-display text-title font-semibold uppercase tracking-[-0.03em]",
                     last && "text-blue",

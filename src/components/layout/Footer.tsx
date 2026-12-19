@@ -31,7 +31,7 @@ export function Footer() {
         <div className="grid gap-x-10 gap-y-10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="label text-grey-dark">En una frase</p>
-            <p lang="en" className="mt-4 max-w-xs text-base text-balance">{site.tagline}</p>
+            <p className="mt-4 max-w-xs text-base text-balance">{site.tagline}</p>
           </div>
 
           <nav aria-label="Pie de página">
