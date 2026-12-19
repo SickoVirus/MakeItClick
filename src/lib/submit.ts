@@ -46,8 +46,28 @@ function failure(problem: string): SubmissionResult {
   };
 }
 
-export async function submitWebsite(raw: string): Promise<SubmissionResult> {
+/** An email or an Instagram handle; long enough for either. */
+export const MAX_CONTACT_LENGTH = 120;
+
+/**
+ * Optional on purpose: the mailto path already carries the sender's email.
+ * When filled, it must look like an email or an @handle / bare handle.
+ */
+export function isPlausibleContact(raw: string) {
+  const value = raw.trim();
+  if (value.length === 0) return true;
+  if (value.length > MAX_CONTACT_LENGTH) return false;
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const handle = /^@?[A-Za-z0-9._]{1,30}$/;
+  return email.test(value) || handle.test(value);
+}
+
+export async function submitWebsite(
+  raw: string,
+  rawContact = "",
+): Promise<SubmissionResult> {
   const website = normalizeUrl(raw);
+  const contact = rawContact.trim();
 
   if (endpoint) {
     if (typeof navigator !== "undefined" && !navigator.onLine) {
@@ -58,7 +78,7 @@ export async function submitWebsite(raw: string): Promise<SubmissionResult> {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ website, source: "sitio-web" }),
+        body: JSON.stringify({ website, contact, source: "sitio-web" }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (response.status === 429) {
@@ -74,7 +94,9 @@ export async function submitWebsite(raw: string): Promise<SubmissionResult> {
 
   const subject = encodeURIComponent(`Make it click — ${website}`);
   const body = encodeURIComponent(
-    `Mi web: ${website}\n\nQué siento que no funciona:\n`,
+    `Mi web: ${website}\n` +
+      (contact ? `Respóndanme a: ${contact}\n` : "") +
+      `\nQué siento que no funciona:\n`,
   );
   window.location.href = `mailto:${site.contactEmail}?subject=${subject}&body=${body}`;
   return { status: "handoff", via: "mailto" };

@@ -5,7 +5,9 @@ import { Section } from "@/components/layout/Section";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Reveal } from "@/components/ui/Reveal";
 import {
+  isPlausibleContact,
   isPlausibleUrl,
+  MAX_CONTACT_LENGTH,
   MAX_URL_LENGTH,
   submitWebsite,
   type SubmissionResult,
@@ -15,9 +17,9 @@ import { site } from "@/data/site";
 /**
  * SECTION 07 — SEND US YOUR WEBSITE
  *
- * One field. The field is the headline. No name, no company, no phone, no
- * "how did you hear about us" — the only thing we need is the URL, and
- * asking for more would cost us the submission.
+ * The URL is the headline field. A second, optional field asks where to
+ * answer (Instagram or email) — nothing else: no name, no company, no phone,
+ * no "how did you hear about us". Asking for more would cost the submission.
  *
  * The submit path is abstracted (lib/submit.ts): it opens a prefilled email
  * today and POSTs to a form endpoint the moment one exists.
@@ -34,8 +36,12 @@ const WHAT_HAPPENS = [
 export function WebsiteCTA() {
   const inputId = useId();
   const messageId = `${inputId}-message`;
+  const contactId = `${inputId}-contact`;
   const inputRef = useRef<HTMLInputElement>(null);
+  const contactRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
+  const [contact, setContact] = useState("");
+  const [errorField, setErrorField] = useState<"website" | "contact" | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -50,15 +56,25 @@ export function WebsiteCTA() {
           ? "Eso no parece una dirección web. Prueba así: tunegocio.com"
           : "Escribe la dirección de tu web. Por ejemplo: tunegocio.com",
       );
+      setErrorField("website");
       setStatus("idle");
       // Back to the field, so the fix is one keystroke away.
       inputRef.current?.focus();
       return;
     }
 
+    if (!isPlausibleContact(contact)) {
+      setError("Escribe tu usuario de Instagram (@tunegocio) o tu email.");
+      setErrorField("contact");
+      setStatus("idle");
+      contactRef.current?.focus();
+      return;
+    }
+
     setError(null);
+    setErrorField(null);
     setStatus("sending");
-    const result = await submitWebsite(value);
+    const result = await submitWebsite(value, contact);
     setStatus(result.status);
     if (result.status === "error") setError(result.message);
   }
@@ -66,7 +82,7 @@ export function WebsiteCTA() {
   const done = status === "sent" || status === "handoff";
 
   return (
-    <Section id="send" index="07" label="Envía tu web" tone="ink" counter="Un solo campo">
+    <Section id="send" index="07" label="Envía tu web" tone="ink" counter="Dos campos">
       <div className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal
@@ -85,7 +101,7 @@ export function WebsiteCTA() {
             {/* The underline is the field. Focusing the input turns it blue and
                 doubles it (a shadow, so nothing below moves) — the input's own
                 outline is off, and this is what replaces it. */}
-            <div className="mt-4 flex flex-col gap-5 border-b border-line-dark pb-5 transition-[border-color,box-shadow] duration-200 has-[input:focus-visible]:border-blue has-[input:focus-visible]:shadow-[0_1px_0_0_var(--color-blue)] sm:flex-row sm:items-end sm:gap-8">
+            <div className="mt-4 border-b border-line-dark pb-5 transition-[border-color,box-shadow] duration-200 has-[input:focus-visible]:border-blue has-[input:focus-visible]:shadow-[0_1px_0_0_var(--color-blue)]">
               <input
                 ref={inputRef}
                 id={inputId}
@@ -105,9 +121,38 @@ export function WebsiteCTA() {
                   if (error) setError(null);
                   if (done) setStatus("idle");
                 }}
-                aria-invalid={error ? true : undefined}
+                aria-invalid={errorField === "website" ? true : undefined}
                 aria-describedby={messageId}
                 className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 font-display text-title font-medium tracking-[-0.03em] text-paper outline-none placeholder:text-grey-dark"
+              />
+            </div>
+
+            <label htmlFor={contactId} className="label mt-10 block text-grey-dark">
+              Tu Instagram o email <span className="normal-case">(opcional)</span>
+            </label>
+
+            <div className="mt-4 flex flex-col gap-5 border-b border-line-dark pb-5 transition-[border-color,box-shadow] duration-200 has-[input:focus-visible]:border-blue has-[input:focus-visible]:shadow-[0_1px_0_0_var(--color-blue)] sm:flex-row sm:items-end sm:gap-8">
+              <input
+                ref={contactRef}
+                id={contactId}
+                name="contact"
+                type="text"
+                enterKeyHint="send"
+                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={MAX_CONTACT_LENGTH}
+                placeholder="@tunegocio"
+                value={contact}
+                onChange={(event) => {
+                  setContact(event.target.value);
+                  if (error) setError(null);
+                  if (done) setStatus("idle");
+                }}
+                aria-invalid={errorField === "contact" ? true : undefined}
+                aria-describedby={messageId}
+                className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 font-display text-sub font-medium tracking-[-0.02em] text-paper outline-none placeholder:text-grey-dark"
               />
 
               <ActionLink
@@ -136,7 +181,7 @@ export function WebsiteCTA() {
                 </p>
               ) : (
                 <p id={messageId} className="label text-grey-dark">
-                  Sin formularios largos. Solo la dirección.
+                  Sin formularios largos. Tu web y dónde responderte.
                 </p>
               )}
             </div>
@@ -166,6 +211,17 @@ export function WebsiteCTA() {
               className="text-paper underline decoration-line-dark underline-offset-4 transition-colors hover:text-blue-on-ink hover:decoration-blue-on-ink"
             >
               {site.contactEmail}
+            </a>
+{" "}
+            o por{" "}
+            <a
+              href={site.instagramDm}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-burst
+              className="text-paper underline decoration-line-dark underline-offset-4 transition-colors hover:text-blue-on-ink hover:decoration-blue-on-ink"
+            >
+              mensaje en Instagram
             </a>
             .
           </p>

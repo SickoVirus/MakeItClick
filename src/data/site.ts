@@ -38,6 +38,12 @@ export const site = {
 
   /** The CTA, the footer and the prefilled email all point here. */
   contactEmail: "makeitclickpe@gmail.com",
+
+  /**
+   * Opens a DM with the brand's Instagram — the stand-in for WhatsApp until
+   * the business has its own number. Swap this for a wa.me link then.
+   */
+  instagramDm: "https://ig.me/m/makeitclickpe",
 } as const;
 
 export const nav = [
