@@ -51,6 +51,8 @@ export type Palette = {
   accentFg: string;
   /** Optional warm second accent, for a layout that needs one on a dark panel. */
   accentAlt?: string;
+  /** Text on `surface`, where the surface is dark on a light page. Defaults to `fg`. */
+  onSurface?: string;
 };
 
 export type AfterArt = {
@@ -62,7 +64,33 @@ export type AfterArt = {
   radius: string;
 };
 
-export type AfterSpec = SiteContent & { art: AfterArt };
+/**
+ * A redesign is a real website of its sector, done properly: the menu its
+ * customers expect, WhatsApp, the one action that makes money, trust, and the
+ * prices people would otherwise have to ask for.
+ *
+ * `nav` is the header menu; its LAST entry is the header's button.
+ * `items` is the strip at the foot of the page: dishes, plans, treatments or
+ * services, each with its price in `meta`.
+ * `footnote` is the trust line under the buttons (reviews, hours, credentials).
+ */
+export type AfterSpec = SiteContent & {
+  art: AfterArt;
+  /** Small line over the headline: where, and what kind of business. */
+  kicker: string;
+  /** Optional words of `headline` to set in the accent colour. Must occur in it. */
+  highlight?: string;
+  /** The quieter second button beside `cta`. */
+  secondaryCta: string;
+  /** A short live notice over the hero, such as today's free places. */
+  badge?: string;
+  /** Which entry of `items` to mark, and with what words. */
+  featured?: { index: number; label: string };
+  /** A real photograph for the hero, served from /public. Licensed for commercial use. */
+  photo?: { src: string; alt: string };
+  /** Figures set as a statement, for layouts that show proof instead of a photo. */
+  proof?: { title: string; meta: string }[];
+};
 
 export type Project = {
   /** Catalogue number. MIC / 001. */
@@ -84,13 +112,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "001",
-    sector: "Restaurante",
-    premise: "Un restaurante lleno todas las noches, con una web que nadie usa para reservar.",
-    moves: ["Reserva en primer plano", "Carta legible en el celular", "Una sola idea por pantalla"],
-    direction: "Hueso, vino y ocre. La carta manda: platos y precios en portada.",
+    sector: "Cevichería",
+    premise: "Una cevichería llena cada mediodía, con una web que nadie usa para reservar.",
+    moves: ["Reserva en primer plano", "Platos y precios en portada", "Mesas libres de hoy, sin llamar"],
+    direction: "Cal blanca, azul Pacífico y ají amarillo. El ceviche vende; la reserva y los precios cierran la visita.",
     before: {
       flavor: "gradient",
-      brand: "Casa María",
+      brand: "Mar de Pimentel",
       nav: ["Inicio", "Nosotros", "Galería", "Carta", "Contáctenos", "Links"],
       headline: "Bienvenidos a nuestro sitio web oficial",
       sub: "Somos un restaurante con más de 20 años ofreciendo la mejor calidad y servicio a todos nuestros clientes en un ambiente familiar y acogedor para toda la familia.",
@@ -103,31 +131,45 @@ export const projects: Project[] = [
       footnote: "Síganos en nuestras redes sociales · Visitas: 048271",
     },
     after: {
-      brand: "Casa María",
-      nav: ["Carta", "Reservar"],
-      headline: "Mesa para dos, a las ocho.",
-      sub: "Cocina del norte. Reserva en treinta segundos.",
-      cta: "Reservar",
+      brand: "Mar de Pimentel",
+      nav: ["Carta", "Reservas", "Nosotros", "Ubicación", "Reservar"],
+      kicker: "Cevichería norteña · Miraflores",
+      /* A no-break space after "a": it must never end a line on its own. */
+      headline: "Mesa para dos, a la una.",
+      highlight: "a la una.",
+      sub: "Ceviche de pesca del día con chicharrón de calamar, como en Chiclayo, desde 2004. Reserva en treinta segundos, sin llamar.",
+      cta: "Reservar mesa",
+      secondaryCta: "Ver la carta",
+      badge: "Hoy · Mesas libres a las 13:00",
+      /** The hero photograph: the dish the house is known for. */
+      photo: {
+        src: "/work/mar-de-pimentel-ceviche.jpg",
+        alt: "Ceviche con chicharrón de calamar, camote y choclo",
+      },
       /** In this layout the items are the menu: dish and price. */
       items: [
-        { title: "Cabrito a la norteña", meta: "48" },
-        { title: "Arroz con pato", meta: "42" },
-        { title: "Seco de res", meta: "45" },
+        { title: "Ceviche clásico", meta: "S/ 42" },
+        { title: "Ceviche mixto", meta: "S/ 52" },
+        { title: "Arroz con mariscos", meta: "S/ 48" },
       ],
-      footnote: "Mar — Dom · 12:00 — 23:00 · Miraflores",
+      featured: { index: 1, label: "De la casa" },
+      footnote: "★ 4,8 en Google · 1.240 reseñas · Mar — Dom 11:30 — 17:00",
       art: {
         layout: "menu",
-        display: "serif",
-        radius: "0px",
+        /* A cevichería is lunch by the sea, not dinner by candlelight: a bold
+           sans, white plaster, the blue of the Pacific and ají amarillo. */
+        display: "grotesk",
+        radius: "10px",
         palette: {
-          bg: "#f2e9d8",
-          surface: "#5b1a1e",
-          fg: "#2a1512",
-          muted: "#7c6153",
-          line: "#ddcdb4",
-          accent: "#b5472d",
-          accentFg: "#f6efe1",
-          accentAlt: "#e0a33c",
+          bg: "#f6f7f4",
+          surface: "#0b3a5b",
+          fg: "#0c2436",
+          muted: "#536676",
+          line: "#dbe3e6",
+          accent: "#0a6aa1",
+          accentFg: "#ffffff",
+          accentAlt: "#f4c04a",
+          onSurface: "#f1f6f8",
         },
       },
     },
@@ -136,8 +178,8 @@ export const projects: Project[] = [
     id: "002",
     sector: "Salud dental",
     premise: "Una clínica que da confianza en persona y la pierde en la primera pantalla.",
-    moves: ["Jerarquía clínica clara", "Un botón, no siete", "Tipografía que se lee"],
-    direction: "Menta, pino y esquinas blandas. Limpio sin ser frío.",
+    moves: ["Agenda en línea, sin llamar", "Precios de tratamientos a la vista", "Confianza antes que promociones"],
+    direction: "Menta, pino y esquinas blandas. Un consultorio luminoso, limpio sin ser frío.",
     before: {
       flavor: "promo",
       brand: "Norte Dental",
@@ -154,16 +196,22 @@ export const projects: Project[] = [
     },
     after: {
       brand: "Norte Dental",
-      nav: ["Tratamientos", "Agendar"],
+      nav: ["Tratamientos", "Especialistas", "Precios", "Contacto", "Agendar cita"],
+      kicker: "Clínica dental · San Isidro",
       headline: "Una cita. Sin sala de espera.",
-      sub: "Odontología general y especializada en San Isidro.",
-      cta: "Agendar",
+      highlight: "Sin sala de espera.",
+      sub: "Odontología general y especializada. Agendas en línea y te atendemos a la hora que elegiste.",
+      cta: "Agendar evaluación",
+      secondaryCta: "Ver tratamientos",
+      badge: "Próxima cita libre · Hoy 16:30",
+      /** In this layout the items are treatments, with their price. */
       items: [
-        { title: "Ortodoncia", meta: "Desde 12 meses" },
-        { title: "Implantes", meta: "Sesión única" },
-        { title: "Prevención", meta: "Cada 6 meses" },
+        { title: "Evaluación", meta: "S/ 60" },
+        { title: "Limpieza dental", meta: "S/ 120" },
+        { title: "Ortodoncia, cuota", meta: "S/ 250" },
       ],
-      footnote: "Lun — Sáb · Atención con cita previa",
+      featured: { index: 0, label: "Primera visita" },
+      footnote: "★ 4,9 en Google · 580 reseñas · Especialistas colegiados",
       art: {
         layout: "clinic",
         display: "grotesk",
@@ -184,8 +232,8 @@ export const projects: Project[] = [
     id: "003",
     sector: "Servicios profesionales",
     premise: "Un estudio serio que online se ve exactamente igual que su competencia.",
-    moves: ["Posición, no catálogo", "Prueba concreta", "Contacto sin fricción"],
-    direction: "Marino, hueso y oro apagado. Retícula de memoria anual.",
+    moves: ["Una promesa con fecha", "Cifras en lugar de adjetivos", "Precios desde, sin cotizar"],
+    direction: "Papel hueso, tinta marina y oro viejo. Se lee como un estado financiero.",
     before: {
       flavor: "corporate",
       brand: "Arenas & Co.",
@@ -202,28 +250,40 @@ export const projects: Project[] = [
     },
     after: {
       brand: "Arenas & Co.",
-      nav: ["Práctica", "Contacto"],
-      headline: "Contabilidad que se entiende.",
-      sub: "Para empresas de 10 a 200 personas.",
-      cta: "Hablemos",
+      nav: ["Servicios", "Equipo", "Clientes", "Contacto", "Agenda una reunión"],
+      kicker: "Estudio contable · San Isidro",
+      headline: "Cerramos tu mes el día 5.",
+      highlight: "el día 5.",
+      sub: "Contabilidad, tributos y planilla para empresas de 10 a 200 personas.",
+      cta: "Agenda 20 min con un socio",
+      secondaryCta: "Ver servicios",
+      /** In this layout the items are the services, with their price. */
       items: [
-        { title: "Tributario", meta: "01" },
-        { title: "Laboral", meta: "02" },
-        { title: "Financiero", meta: "03" },
+        { title: "Contabilidad mensual", meta: "desde S/ 450" },
+        { title: "Planilla, por trabajador", meta: "S/ 15" },
+        { title: "Declaración anual", meta: "desde S/ 350" },
       ],
-      footnote: "Lima · Respuesta en 24 h",
+      featured: { index: 0, label: "Más pedido" },
+      /** The proof, set as a statement beside the headline. */
+      proof: [
+        { title: "Empresas que llevamos", meta: "140" },
+        { title: "Respuesta a cualquier consulta", meta: "24 h" },
+        { title: "Multas de SUNAT a clientes", meta: "0" },
+      ],
+      footnote: "Contadores desde 2004 · San Isidro, Lima",
       art: {
         layout: "ledger",
-        display: "grotesk",
-        radius: "2px",
+        display: "serif",
+        radius: "0px",
         palette: {
-          bg: "#0e1a2e",
-          surface: "#16243f",
-          fg: "#ece7db",
-          muted: "#8295b3",
-          line: "#26374f",
-          accent: "#d7a03c",
-          accentFg: "#0e1a2e",
+          bg: "#e9e0cc",
+          surface: "#13223b",
+          fg: "#13223b",
+          muted: "#5f6573",
+          line: "#c9bc9f",
+          accent: "#9a6b1f",
+          accentFg: "#f3eee3",
+          onSurface: "#f3eee3",
         },
       },
     },
@@ -244,8 +304,8 @@ export const heroDemo: Project = {
   id: "000",
   sector: "Fitness",
   premise: "Un box lleno a las seis de la mañana, con una web que parece de otro negocio.",
-  moves: ["Una clase, un botón", "Horario visible", "Tono que coincide con la sala"],
-  direction: "Negro y ácido. Tipografía de cartel, sin una palabra de más.",
+  moves: ["La clase gratis, primero", "Precios a la vista", "Cupos de hoy, sin llamar"],
+  direction: "Hierro, tiza y rojo de disco. La foto vende el ambiente; los precios y los cupos cierran la visita.",
   before: {
     flavor: "builder",
     brand: "Fuerza",
@@ -262,29 +322,35 @@ export const heroDemo: Project = {
   },
   after: {
     brand: "Fuerza",
-    nav: ["Horarios", "Únete"],
-    headline: "Entrena en serio.",
-    sub: "Box de fuerza en Barranco. La primera clase va por nuestra cuenta.",
-    cta: "Reservar tu primera clase",
-    /** In this layout the items are the numbers: figure first, label under. */
+    /** The usual gym menu; the last entry is the header's button. */
+    nav: ["Clases", "Horarios", "Planes", "Coaches", "Clase gratis"],
+    kicker: "Barranco · Lima",
+    headline: "Tu primera clase va por nuestra cuenta.",
+    highlight: "por nuestra cuenta.",
+    sub: "Fuerza y acondicionamiento en Barranco. Grupos de máximo 12, siempre con coach.",
+    cta: "Reserva tu clase gratis",
+    secondaryCta: "Ver horarios",
+    featured: { index: 1, label: "Más elegido" },
+    badge: "Hoy 07:00 · Quedan 3 cupos",
+    /** In this layout the items are the plans: name, and price. */
     items: [
-      { title: "Clases por semana", meta: "24" },
-      { title: "Personas por clase", meta: "12" },
-      { title: "Coaches", meta: "8" },
+      { title: "8 clases al mes", meta: "S/ 180" },
+      { title: "Ilimitado al mes", meta: "S/ 260" },
+      { title: "Clase suelta", meta: "S/ 35" },
     ],
-    footnote: "Barranco · Lun — Sáb · 5:30 — 21:00",
+    footnote: "★ 4,9 en Google · 312 reseñas",
     art: {
       layout: "poster",
       display: "grotesk",
       radius: "0px",
       palette: {
-        bg: "#0d0d0c",
-        surface: "#191917",
-        fg: "#f2f2ec",
-        muted: "#909086",
-        line: "#2a2a26",
-        accent: "#dcf736",
-        accentFg: "#0d0d0c",
+        bg: "#151513",
+        surface: "#1f1f1c",
+        fg: "#eeebe3",
+        muted: "#8f8c84",
+        line: "#2f2e2a",
+        accent: "#e2412d",
+        accentFg: "#fff6f1",
       },
     },
   },

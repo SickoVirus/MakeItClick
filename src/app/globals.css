@@ -229,7 +229,7 @@
 @keyframes mic-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 1.25rem, 0);
+    transform: translate3d(0, 0.75rem, 0);
   }
   to {
     opacity: 1;
@@ -249,8 +249,10 @@
 }
 
 [data-reveal="in"] {
-  animation: mic-reveal 0.75s var(--ease-out-expo) both;
-  animation-delay: var(--reveal-delay, 0ms);
+  animation: mic-reveal 0.4s var(--ease-out-expo) both;
+  /* Staggers are authored at full length and played at half: punctuation,
+     never a wait. Content should be readable within ~0.4s of arriving. */
+  animation-delay: calc(var(--reveal-delay, 0ms) * 0.5);
 }
 
 /* Type gets a harder entrance than a fade: the line is wiped up from its own
@@ -289,8 +291,8 @@
 }
 
 [data-reveal="in"] .mic-mask {
-  animation: mic-reveal-mask 0.95s var(--ease-out-expo) both;
-  animation-delay: var(--reveal-delay, 0ms);
+  animation: mic-reveal-mask 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) * 0.5);
 }
 
 /* The proprietary brand gesture: radial lines that fire on click. */
@@ -347,7 +349,7 @@
 }
 
 [data-reveal="in"] .mic-strike {
-  animation: mic-strike 0.55s var(--ease-out-expo) 0.4s both;
+  animation: mic-strike 0.4s var(--ease-out-expo) 0.2s both;
 }
 
 /* Idle attractor on the hero demo — a single slow pulse, not a toy. */

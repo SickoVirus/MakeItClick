@@ -57,7 +57,9 @@ export function Reveal({
         setShown(true);
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
+      // Fire as the element enters the screen, not once it is well inside:
+      // a fast scroll must never land on a blank section waiting its turn.
+      { rootMargin: "0px 0px 0px 0px", threshold: 0 },
     );
 
     observer.observe(node);
