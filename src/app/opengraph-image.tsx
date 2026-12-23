@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 /**
@@ -9,10 +11,8 @@ import { ImageResponse } from "next/og";
  * left to wrap, because Satori wraps a text run and its trailing span
  * separately and strands the blue full stop at the end of the wrong line.
  *
- * Type is Space Grotesk, fetched (subset to just these characters) at build
- * time. Satori's bundled fallback face has no bold and reads as a different
- * brand, so it is only a safety net: if the fetch fails, the card still
- * builds with the same layout.
+ * Type is Space Grotesk, read from src/assets/fonts. TTF rather than the
+ * page's WOFF2, which Satori cannot read.
  */
 
 export const size = { width: 1200, height: 630 };
@@ -34,31 +34,8 @@ const KICKER = ["Make It Click", "Diseño y rediseño web"];
 const VALUE = "Rediseñamos webs de negocios que merecen una presencia digital a su altura.";
 const CTA = "Envía tu web →";
 
-/** Every character the card sets, upper- and lower-case, for the subset. */
-const GLYPHS = Array.from(
-  new Set([...STATEMENT, ...KICKER, VALUE, CTA, "."].join("").split("")),
-).join("");
-const SUBSET = Array.from(new Set((GLYPHS + GLYPHS.toUpperCase()).split(""))).join("");
-
-type Weight = 500 | 600;
-
-/**
- * Asks Google Fonts for a TrueType subset (no browser User-Agent means it
- * answers with TTF, which Satori reads; it cannot read WOFF2).
- */
-async function loadSpaceGrotesk(weight: Weight): Promise<ArrayBuffer | null> {
-  try {
-    const cssUrl =
-      `https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@${weight}` +
-      `&text=${encodeURIComponent(SUBSET)}`;
-    const css = await (await fetch(cssUrl)).text();
-    const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!src) return null;
-    const font = await fetch(src);
-    return font.ok ? await font.arrayBuffer() : null;
-  } catch {
-    return null;
-  }
+function loadSpaceGrotesk(weight: 500 | 600) {
+  return readFile(join(process.cwd(), `src/assets/fonts/space-grotesk-${weight}.ttf`));
 }
 
 export default async function OpengraphImage() {
@@ -67,9 +44,9 @@ export default async function OpengraphImage() {
     loadSpaceGrotesk(600),
   ]);
   const fonts = [
-    medium && { name: "Space Grotesk", data: medium, weight: 500 as const, style: "normal" as const },
-    semibold && { name: "Space Grotesk", data: semibold, weight: 600 as const, style: "normal" as const },
-  ].filter((font): font is NonNullable<typeof font> => Boolean(font));
+    { name: "Space Grotesk", data: medium, weight: 500 as const, style: "normal" as const },
+    { name: "Space Grotesk", data: semibold, weight: 600 as const, style: "normal" as const },
+  ];
 
   return new ImageResponse(
     (
@@ -83,7 +60,7 @@ export default async function OpengraphImage() {
           background: INK,
           color: PAPER,
           padding: "60px 80px 64px",
-          fontFamily: fonts.length ? "Space Grotesk" : undefined,
+          fontFamily: "Space Grotesk",
         }}
       >
         <div
@@ -164,6 +141,6 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size, fonts: fonts.length ? fonts : undefined },
+    { ...size, fonts },
   );
 }

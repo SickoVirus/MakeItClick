@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClickBurst } from "@/components/ui/ClickBurst";
@@ -7,32 +7,57 @@ import { CursorLabel } from "@/components/ui/CursorLabel";
 import { site, socials } from "@/data/site";
 import "./globals.css";
 
-/* Self-hosted and subset at build time by next/font — no render-blocking
-   request to Google, no layout shift. */
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+/* The font files live in the repo (src/assets/fonts, all SIL Open Font
+   License), so a build never depends on reaching Google Fonts. They are
+   Google's own latin subsets, hence the unicode-range: characters outside it
+   (→ ↗ ★) fall through to the system font. next/font needs literal values,
+   which is why the range is repeated. */
+const spaceGrotesk = localFont({
+  src: "../assets/fonts/space-grotesk-latin.woff2",
+  weight: "500 700",
   variable: "--font-space-grotesk",
   display: "swap",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../assets/fonts/inter-latin.woff2",
+  weight: "400 600",
   variable: "--font-inter",
   display: "swap",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 /* Used only inside the portfolio miniatures, where one of the three
    redesigns calls for a high-contrast serif. One weight, latin only.
    Not preloaded: nothing above the fold uses it, and a preload would compete
    with the hero's own fonts for the first round-trips. */
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
+const instrumentSerif = localFont({
+  src: "../assets/fonts/instrument-serif-latin.woff2",
+  weight: "400",
   variable: "--font-instrument-serif",
   display: "swap",
   preload: false,
+  adjustFontFallback: "Times New Roman",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 const title = "Make It Click — Diseño y rediseño web";
