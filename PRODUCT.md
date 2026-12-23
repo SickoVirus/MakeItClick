@@ -27,7 +27,7 @@ A redesign-first studio for businesses that already work. The site doesn't descr
 ## Operating Context
 
 - Visitors are Peruvian SMB owners, often on a phone ("Tu cliente no está en una laptop. Está en el bus."), deciding in seconds whether the studio is serious.
-- Conversion path: a single CTA field where the visitor sends their current website URL. Today it opens a prefilled email (`src/lib/submit.ts`); setting `NEXT_PUBLIC_FORM_ENDPOINT` switches it to a form service.
+- Conversion path: a single CTA field where the visitor sends their current website URL. The button copies a ready-made message (`src/lib/submit.ts`) and opens the brand's Instagram chat.
 - Process offered to clients: Look → Think → Make → Click (diagnosis, architecture, design + code, launch).
 - Services: Web Design, Website Redesign, UX / UI, Frontend Development (`src/data/services.ts`).
 

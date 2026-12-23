@@ -232,18 +232,11 @@ Both switch themselves off entirely under `prefers-reduced-motion`.
 
 ## The form
 
-`src/lib/submit.ts` is a one-function adapter.
+The visitor types their URL and presses one button. It copies a ready-made
+message (`src/lib/submit.ts`) and opens our Instagram chat (`instagramDm` in
+`src/data/site.ts`), where they paste and send. No backend, no cost.
 
-**Today** it opens a prefilled email — no backend, no cost, nothing to
-maintain. **When you want a real inbox**, set one environment variable:
-
-```bash
-NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
-```
-
-Submissions then POST `{ website, source }` as JSON to that endpoint instead.
-Works as-is with Formspree, Tally, or your own route handler. No component
-changes.
+Instagram cannot prefill a chat from a link; that is why the message is copied.
 
 ---
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import type { Project } from "@/data/projects";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { MiniSite } from "@/components/ui/MiniSite";
@@ -15,6 +15,9 @@ import { cn } from "@/lib/cn";
  *    handling and no gesture library.
  *
  *  - `toggle` — one click wipes the redesign across with a clip-path mask.
+ *    On a computer it opens on the "before", because the frame says "Click
+ *    para arreglar". A phone has no room for that line and no cursor to hint
+ *    at it, so there it opens on the redesign, with a visible button below.
  *
  * Pass `url` and the component renders its own browser chrome. That is not
  * cosmetic: it lets the current state live in the URL bar instead of as a
@@ -231,6 +234,23 @@ function SliderCompare({
 
 /* -------------------------------------------------------------------------- */
 
+/** Tailwind's `sm` breakpoint, from below. */
+const PHONE = "(width < 40rem)";
+
+function subscribeToPhone(onChange: () => void) {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function useIsPhone() {
+  return useSyncExternalStore(
+    subscribeToPhone,
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}
+
 function ToggleCompare({
   project,
   url,
@@ -240,51 +260,80 @@ function ToggleCompare({
   url?: string;
   className?: string;
 }) {
-  const [fixed, setFixed] = useState(false);
+  const isPhone = useIsPhone();
+  /** null until the visitor touches it: until then, the screen decides. */
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const fixed = choice ?? isPhone;
+  const toggle = () => setChoice(!fixed);
 
   return (
-    <Chrome
-      url={url}
-      state={
-        <span className="flex items-center gap-3">
-          <span className="label hidden text-grey sm:inline">
-            {fixed ? "Click para deshacer" : "Click para arreglar"}
+    <>
+      <Chrome
+        url={url}
+        state={
+          <span className="flex items-center gap-3">
+            <span className="label hidden text-grey sm:inline">
+              {fixed ? "Click para deshacer" : "Click para arreglar"}
+            </span>
+            <StateChip fixed={fixed} />
           </span>
-          <StateChip fixed={fixed} />
-        </span>
-      }
-    >
-      <div
-        className={cn("relative isolate overflow-hidden bg-paper", className)}
-        data-cursor={fixed ? "Deshacer" : "Arreglar"}
+        }
       >
-        <div className="absolute inset-0" aria-hidden="true">
-          <MiniSite spec={project.before} variant="before" />
-        </div>
-
-        {/* The redesign wipes across. Mask, not fade — it should feel replaced. */}
         <div
-          aria-hidden="true"
-          className="absolute inset-0 transition-[clip-path] duration-700 ease-[var(--ease-in-out-quart)]"
-          style={{ clipPath: fixed ? "inset(0 0 0 0)" : "inset(0 100% 0 0)" }}
+          className={cn("relative isolate overflow-hidden bg-paper", className)}
+          data-cursor={fixed ? "Deshacer" : "Arreglar"}
         >
-          <MiniSite spec={project.after} variant="after" />
-        </div>
+          <div className="absolute inset-0" aria-hidden="true">
+            <MiniSite spec={project.before} variant="before" />
+          </div>
 
-        {/* Full-bleed hit area. Keeps the markup valid and the target generous. */}
-        <button
-          type="button"
-          onClick={() => setFixed((current) => !current)}
-          aria-pressed={fixed}
-          data-burst
-          className="absolute inset-0 z-30 h-full w-full"
-        >
-          <span className="sr-only">
-            {/* A constant name: aria-pressed already announces the state. */}
-            {`Ver el rediseño — ${project.sector}`}
-          </span>
-        </button>
-      </div>
-    </Chrome>
+          {/* The redesign wipes across. Mask, not fade — it should feel replaced.
+              The -1px keeps the mask's soft edge outside the frame: at 0, a hair
+              of the old site shows through along the bottom. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 transition-[clip-path] duration-700 ease-[var(--ease-in-out-quart)]"
+            style={{ clipPath: fixed ? "inset(-1px -1px -1px -1px)" : "inset(-1px 100% -1px -1px)" }}
+          >
+            <MiniSite spec={project.after} variant="after" />
+          </div>
+
+          {/* Full-bleed hit area. Keeps the markup valid and the target generous.
+              On a phone the named control is the button below, so this is only
+              a shortcut for the thumb. */}
+          {isPhone ? (
+            <div
+              aria-hidden="true"
+              onClick={toggle}
+              data-burst
+              className="absolute inset-0 z-30 cursor-pointer"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={toggle}
+              aria-pressed={fixed}
+              data-burst
+              className="absolute inset-0 z-30 h-full w-full"
+            >
+              <span className="sr-only">
+                {/* A constant name: aria-pressed already announces the state. */}
+                {`Ver el rediseño — ${project.sector}`}
+              </span>
+            </button>
+          )}
+        </div>
+      </Chrome>
+
+      <button
+        type="button"
+        onClick={toggle}
+        data-burst
+        className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xs border border-ink px-4 text-base font-medium text-ink sm:hidden"
+      >
+        {fixed ? "Ver cómo era antes" : "Ver el rediseño"}
+        <span className="sr-only"> — {project.sector}</span>
+      </button>
+    </>
   );
 }

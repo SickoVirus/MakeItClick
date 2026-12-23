@@ -36,12 +36,13 @@ export const site = {
   location: "Lima / Remoto",
   founded: 2026,
 
-  /** The CTA, the footer and the prefilled email all point here. */
+  /** For whoever does not use Instagram: shown beside the CTA and in the footer. */
   contactEmail: "makeitclickpe@gmail.com",
 
   /**
-   * Opens a DM with the brand's Instagram — the stand-in for WhatsApp until
-   * the business has its own number. Swap this for a wa.me link then.
+   * Opens a DM with the brand's Instagram — where the CTA sends people, until
+   * the business has its own WhatsApp number. A wa.me link can carry the
+   * message itself, so the copy-and-paste step goes away with it.
    */
   instagramDm: "https://ig.me/m/makeitclickpe",
 } as const;

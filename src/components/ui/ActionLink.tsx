@@ -28,9 +28,17 @@ type BaseProps = {
 
 type Props = BaseProps &
   (
-    | { href: string; onClick?: never; type?: never; disabled?: never }
+    | {
+        href: string;
+        /** Leaves the site: a plain link in a new tab. */
+        external?: boolean;
+        onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+        type?: never;
+        disabled?: never;
+      }
     | {
         href?: never;
+        external?: never;
         onClick?: () => void;
         type?: "button" | "submit";
         disabled?: boolean;
@@ -67,22 +75,24 @@ function Inner({ children, arrow }: { children: React.ReactNode; arrow: boolean 
   );
 }
 
-export function ActionLink({
-  children,
-  href,
-  onClick,
-  type,
-  disabled,
-  arrow = true,
-  variant = "primary",
-  className,
-  cursorLabel,
-}: Props) {
+export function ActionLink(props: Props) {
+  const { children, arrow = true, variant = "primary", className, cursorLabel } = props;
   const classes = cn(BASE, VARIANTS[variant], className);
 
-  if (href) {
-    return (
-      <Link href={href} className={classes} data-burst data-cursor={cursorLabel}>
+  if (props.href !== undefined) {
+    const link = {
+      href: props.href,
+      onClick: props.onClick,
+      className: classes,
+      "data-burst": true,
+      "data-cursor": cursorLabel,
+    };
+    return props.external ? (
+      <a {...link} target="_blank" rel="noopener noreferrer">
+        <Inner arrow={arrow}>{children}</Inner>
+      </a>
+    ) : (
+      <Link {...link}>
         <Inner arrow={arrow}>{children}</Inner>
       </Link>
     );
@@ -90,9 +100,9 @@ export function ActionLink({
 
   return (
     <button
-      type={type ?? "button"}
-      onClick={onClick}
-      disabled={disabled}
+      type={props.type ?? "button"}
+      onClick={props.onClick}
+      disabled={props.disabled}
       className={classes}
       data-burst
       data-cursor={cursorLabel}
