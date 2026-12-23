@@ -166,7 +166,7 @@ function MobileDemo() {
 
 /** Facts about this page, not borrowed benchmarks. */
 const BUILD_FACTS = [
-  { value: "0", label: "imágenes cargadas" },
+  { value: "4", label: "fotos, menos de 200 KB en total" },
   { value: "0", label: "librerías de animación" },
   { value: "3", label: "fuentes, autoalojadas" },
 ];
@@ -187,7 +187,7 @@ function SpeedDemo() {
       </ul>
       <p className="text-sm text-grey text-pretty">
         Los antes y después que acabas de ver no son capturas: son interfaces
-        construidas en HTML y CSS. No hay nada que descargar.
+        construidas en HTML y CSS. Lo único que se descarga son las fotos.
       </p>
     </div>
   );

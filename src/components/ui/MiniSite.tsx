@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  * not mockups pasted in from somewhere else. Two consequences worth the
  * trouble:
  *
- *  1. Nothing to download, nothing to optimise, nothing to lazy-load.
+ *  1. Nothing to download but one small photograph per redesign.
  *  2. Every "before" is ours. We are not photographing a real business's
  *     website in order to call it bad.
  *
@@ -457,6 +457,37 @@ function HeroCopy({
   );
 }
 
+/**
+ * The photograph has to be there before the click that reveals it. So: fetched
+ * with the page rather than on approach, served as a ready-made static file
+ * (no on-demand optimiser, cached for good), with an inline blur underneath
+ * for the first moment on a slow connection.
+ */
+function HeroPhoto({
+  photo,
+  className,
+  priority = false,
+}: {
+  photo: NonNullable<AfterSpec["photo"]>;
+  className?: string;
+  /** For the demo at the top of the page: goes ahead of the other photos. */
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      fill
+      unoptimized
+      loading="eager"
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="sync"
+      placeholder="blur"
+      className={cn("object-cover", className)}
+    />
+  );
+}
+
 /** The live notice that saves a phone call: free tables, places, appointments. */
 function LiveBadge({ text, className }: { text?: string; className?: string }) {
   if (!text) return null;
@@ -514,7 +545,7 @@ function PriceStrip({ spec, priceClassName }: { spec: AfterSpec; priceClassName?
 
 /* --------------------------------------------------------------------------
    The four sites. Each hero uses a real, licensed photograph (`spec.photo`,
-   served from /public).
+   imported from src/assets/work).
    -------------------------------------------------------------------------- */
 
 /**
@@ -549,13 +580,7 @@ function AfterMenu({ spec }: { spec: AfterSpec }) {
         </div>
         <div className="relative flex-1 overflow-hidden">
           {spec.photo ? (
-            <Image
-              src={spec.photo.src}
-              alt={spec.photo.alt}
-              fill
-              sizes="(min-width: 1024px) 30vw, 45vw"
-              className="object-cover object-[50%_62%]"
-            />
+            <HeroPhoto photo={spec.photo} className="object-[50%_62%]" />
           ) : null}
           <LiveBadge text={spec.badge} className="bottom-[2.4cqw] left-[2.4cqw]" />
         </div>
@@ -587,13 +612,7 @@ function AfterPoster({ spec }: { spec: AfterSpec }) {
         {/* The photo sits right of the copy, so the plates never run behind the headline. */}
         {spec.photo ? (
           <div className="absolute inset-y-0 right-0 w-[70%]">
-            <Image
-              src={spec.photo.src}
-              alt={spec.photo.alt}
-              fill
-              sizes="(min-width: 1024px) 45vw, 70vw"
-              className="object-cover object-[50%_55%]"
-            />
+            <HeroPhoto photo={spec.photo} className="object-[50%_55%]" priority />
           </div>
         ) : null}
         <div
@@ -644,13 +663,7 @@ function AfterClinic({ spec }: { spec: AfterSpec }) {
         </div>
         <div className="relative flex-1 overflow-hidden">
           {spec.photo ? (
-            <Image
-              src={spec.photo.src}
-              alt={spec.photo.alt}
-              fill
-              sizes="(min-width: 1024px) 30vw, 45vw"
-              className="object-cover object-[55%_40%]"
-            />
+            <HeroPhoto photo={spec.photo} className="object-[55%_40%]" />
           ) : null}
           <LiveBadge text={spec.badge} className="bottom-[2.4cqw] left-[2.4cqw]" />
         </div>
@@ -694,13 +707,7 @@ function AfterLedger({ spec }: { spec: AfterSpec }) {
         </div>
         <div className="relative mt-[2cqw] mr-[4cqw] mb-[2.4cqw] flex-1 overflow-hidden">
           {spec.photo ? (
-            <Image
-              src={spec.photo.src}
-              alt={spec.photo.alt}
-              fill
-              sizes="(min-width: 1024px) 30vw, 45vw"
-              className="object-cover object-[50%_50%]"
-            />
+            <HeroPhoto photo={spec.photo} className="object-[50%_50%]" />
           ) : null}
         </div>
       </div>

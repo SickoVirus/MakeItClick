@@ -20,6 +20,12 @@
  * theirs is the work.
  */
 
+import type { StaticImageData } from "next/image";
+import arenasPhoto from "@/assets/work/arenas-cliente.webp";
+import cevichePhoto from "@/assets/work/mar-de-pimentel-ceviche.webp";
+import dentalPhoto from "@/assets/work/norte-dental-consulta.webp";
+import fuerzaPhoto from "@/assets/work/fuerza-box.webp";
+
 export type SiteContent = {
   /** Placeholder brand shown inside the miniature. Archetype, not a client. */
   brand: string;
@@ -86,8 +92,11 @@ export type AfterSpec = SiteContent & {
   badge?: string;
   /** Which entry of `items` to mark, and with what words. */
   featured?: { index: number; label: string };
-  /** A real photograph for the hero, served from /public. Licensed for commercial use. */
-  photo?: { src: string; alt: string };
+  /**
+   * A real photograph for the hero, licensed for commercial use. Imported from
+   * src/assets/work: WebP already at display size (originals in public/work).
+   */
+  photo?: { src: StaticImageData; alt: string };
 };
 
 export type Project = {
@@ -141,7 +150,7 @@ export const projects: Project[] = [
       badge: "Hoy · Mesas libres a las 13:00",
       /** The hero photograph: the dish the house is known for. */
       photo: {
-        src: "/work/mar-de-pimentel-ceviche.jpg",
+        src: cevichePhoto,
         alt: "Ceviche con chicharrón de calamar, camote y choclo",
       },
       /** In this layout the items are the menu: dish and price. */
@@ -204,7 +213,7 @@ export const projects: Project[] = [
       badge: "Próxima cita libre · Hoy 16:30",
       /** The hero photograph: a real consultation. Unsplash License, by Caroline LM. */
       photo: {
-        src: "/work/norte-dental-consulta.jpg",
+        src: dentalPhoto,
         alt: "Un dentista le muestra a su paciente la radiografía en la pantalla",
       },
       /** In this layout the items are treatments, with their price. */
@@ -264,7 +273,7 @@ export const projects: Project[] = [
       secondaryCta: "Ver servicios",
       /** The hero photograph: the accountant, at work. Unsplash License. */
       photo: {
-        src: "/work/arenas-cliente.jpg",
+        src: arenasPhoto,
         alt: "Un contador del estudio conversa con un cliente en su escritorio",
       },
       /** In this layout the items are the services, with their price. */
@@ -339,7 +348,7 @@ export const heroDemo: Project = {
     badge: "Hoy 07:00 · Quedan 3 cupos",
     /** The hero photograph: the room, mid-class. Unsplash License, by Redd Francisco. */
     photo: {
-      src: "/work/fuerza-box.jpg",
+      src: fuerzaPhoto,
       alt: "Barra cargada en el piso del box, con gente entrenando al fondo",
     },
     /** In this layout the items are the plans: name, and price. */
