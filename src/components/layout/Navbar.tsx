@@ -83,7 +83,7 @@ export function Navbar() {
             <Logo />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-10 md:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-6 md:flex lg:gap-10">
             {nav.map((item) => (
               <NavLink key={item.href} href={item.href}>
                 {item.label}
@@ -95,7 +95,7 @@ export function Navbar() {
               href={navCta.href}
               data-burst
               data-cursor="Enviar"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xs border border-ink bg-ink px-4 py-3 font-display text-[0.6875rem] font-medium tracking-[0.12em] text-paper uppercase transition-colors duration-200 hover:border-blue hover:bg-blue hover:text-on-blue focus-visible:border-blue focus-visible:bg-blue focus-visible:text-on-blue"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xs border border-ink bg-ink px-4 py-3 font-display text-[0.6875rem] font-medium tracking-[0.12em] text-paper uppercase transition-colors duration-200 hover:border-blue hover:bg-blue hover:text-on-blue focus-visible:border-blue focus-visible:bg-blue focus-visible:text-on-blue"
             >
               {navCta.label} <span aria-hidden="true">↗</span>
             </Link>

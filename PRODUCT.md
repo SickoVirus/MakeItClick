@@ -28,6 +28,7 @@ A redesign-first studio for businesses that already work. The site doesn't descr
 
 - Visitors are Peruvian SMB owners, often on a phone ("Tu cliente no está en una laptop. Está en el bus."), deciding in seconds whether the studio is serious.
 - Conversion path: a single CTA field where the visitor sends their current website URL. The button copies a ready-made message (`src/lib/submit.ts`) and opens the brand's Instagram chat.
+- Launch prices, for the first 3 clients only: S/ 450 for one page, S/ 900 for a redesign of up to 5 pages (`src/data/pricing.ts`).
 - Process offered to clients: Look → Think → Make → Click (diagnosis, architecture, design + code, launch).
 - Services: Web Design, Website Redesign, UX / UI, Frontend Development (`src/data/services.ts`).
 

@@ -8,7 +8,7 @@ import { buildMessage, copyText, isPlausibleUrl, MAX_URL_LENGTH } from "@/lib/su
 import { site } from "@/data/site";
 
 /**
- * SECTION 07 — SEND US YOUR WEBSITE
+ * SECTION 08 — SEND US YOUR WEBSITE
  *
  * One field: the URL. No name, no company, no phone, no "how did you hear
  * about us" — an Instagram message already says who is writing.
@@ -56,7 +56,7 @@ export function WebsiteCTA() {
   }
 
   return (
-    <Section id="send" index="07" label="Envía tu web" tone="ink" counter="Un campo">
+    <Section id="send" index="08" label="Envía tu web" tone="ink" counter="Un campo">
       <div className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal

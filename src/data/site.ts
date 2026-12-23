@@ -57,6 +57,7 @@ export const nav = [
   { label: "Trabajo", href: "#work" },
   { label: "Servicios", href: "#services" },
   { label: "Proceso", href: "#process" },
+  { label: "Precios", href: "#pricing" },
 ] as const;
 
 export const navCta = { label: "Envía tu web", href: "#send" } as const;

@@ -39,6 +39,7 @@ copy, projects, or services.
 | `src/data/projects.ts` | Selected work + every before/after miniature |
 | `src/data/services.ts` | The four services |
 | `src/data/process.ts` | Look → Think → Make → Click |
+| `src/data/pricing.ts` | Prices, what they include, and how many clients get them |
 | `src/data/principles.ts` | Why It Clicks, and which demo each principle runs |
 
 ### Before launch

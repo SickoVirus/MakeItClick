@@ -5,13 +5,14 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
 import { WhyItClicks } from "@/components/sections/WhyItClicks";
+import { Pricing } from "@/components/sections/Pricing";
 import { WebsiteCTA } from "@/components/sections/WebsiteCTA";
 
 /**
  * The homepage is the portfolio.
  *
  * Order is an argument: statement → problem → proof → work → what we do →
- * how → why it holds up → send us your site.
+ * how → why it holds up → what it costs → send us your site.
  */
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <Services />
       <Process />
       <WhyItClicks />
+      <Pricing />
       <WebsiteCTA />
     </>
   );
