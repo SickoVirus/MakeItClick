@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { Project } from "@/data/projects";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { MiniSite } from "@/components/ui/MiniSite";
 import { cn } from "@/lib/cn";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * Before / after, two ways.
@@ -17,7 +18,8 @@ import { cn } from "@/lib/cn";
  *  - `toggle` — one click wipes the redesign across with a clip-path mask.
  *    On a computer it opens on the "before", because the frame says "Click
  *    para arreglar". A phone has no room for that line and no cursor to hint
- *    at it, so there it opens on the redesign, with a visible button below.
+ *    at it, so there the old site shows first and the redesign wipes in by
+ *    itself, once, when the frame is on screen. A visible button sits below.
  *
  * Pass `url` and the component renders its own browser chrome. That is not
  * cosmetic: it lets the current state live in the URL bar instead of as a
@@ -251,6 +253,37 @@ function useIsPhone() {
   );
 }
 
+/** Long enough to take in the old site, short enough not to scroll past it. */
+const REVEAL_AFTER_MS = 1400;
+
+/**
+ * True once `ref` has stayed mostly on screen for a moment, and true from then
+ * on. Scrolling past before that starts the wait again next time.
+ */
+function useSeen(ref: React.RefObject<HTMLElement | null>, enabled: boolean) {
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !enabled || seen) return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(timer);
+        if (entry.isIntersecting) timer = window.setTimeout(() => setSeen(true), REVEAL_AFTER_MS);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(node);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [ref, enabled, seen]);
+
+  return seen;
+}
+
 function ToggleCompare({
   project,
   url,
@@ -261,9 +294,12 @@ function ToggleCompare({
   className?: string;
 }) {
   const isPhone = useIsPhone();
-  /** null until the visitor touches it: until then, the screen decides. */
+  const reducedMotion = useReducedMotion();
+  const frameRef = useRef<HTMLDivElement>(null);
+  /** null until the visitor touches it. After that, only they move it. */
   const [choice, setChoice] = useState<boolean | null>(null);
-  const fixed = choice ?? isPhone;
+  const seen = useSeen(frameRef, isPhone && !reducedMotion && choice === null);
+  const fixed = choice ?? (isPhone && (seen || reducedMotion));
   const toggle = () => setChoice(!fixed);
 
   return (
@@ -280,6 +316,7 @@ function ToggleCompare({
         }
       >
         <div
+          ref={frameRef}
           className={cn("relative isolate overflow-hidden bg-paper", className)}
           data-cursor={fixed ? "Deshacer" : "Arreglar"}
         >
