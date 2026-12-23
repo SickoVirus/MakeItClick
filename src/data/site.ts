@@ -9,11 +9,14 @@
  * The public address, resolved at build time — never hard-coded to a domain
  * we may not own. First match wins:
  *
- *  1. NEXT_PUBLIC_SITE_URL — set it in Vercel to force an address.
+ *  1. NEXT_PUBLIC_SITE_URL — set it in the host to force an address.
  *  2. VERCEL_PROJECT_PRODUCTION_URL — set by Vercel on every build: the
  *     project's production domain. That is `*.vercel.app` until a custom
  *     domain is added, and the custom domain after — no code change needed.
- *  3. localhost, for local development.
+ *  3. CF_PAGES_URL — set by Cloudflare Pages. It names one deployment
+ *     (`abc123.project.pages.dev`), so its first label comes off. A custom
+ *     domain is not in it: set NEXT_PUBLIC_SITE_URL when there is one.
+ *  4. localhost, for local development.
  *
  * Read only on the server (metadata, sitemap, robots). Client components never
  * use `site.url`, so the browser bundle's fallback value is irrelevant.
@@ -21,7 +24,10 @@
 function resolveSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const raw = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  const cloudflare = process.env.CF_PAGES_URL;
+  const host =
+    vercel || (cloudflare && new URL(cloudflare).hostname.split(".").slice(-3).join("."));
+  const raw = explicit || (host ? `https://${host}` : "http://localhost:3000");
   return raw.replace(/\/+$/, "");
 }
 

@@ -20,7 +20,10 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 
-Deploys to Vercel with zero configuration. No paid services, no API keys, no
+Deploys to Vercel with zero configuration, and to Cloudflare Pages with the
+*Next.js (Static HTML Export)* preset: `npx next build`, output `out`. Cloudflare
+sets `CF_PAGES=1`, which turns the static export on; `public/_headers` is only
+read there. To build it locally: `CF_PAGES=1 npm run build`. No paid services, no API keys, no
 runtime dependencies beyond React and Next.
 
 ---
@@ -43,7 +46,8 @@ copy, projects, or services.
 The site's public address (canonical URL, sitemap, robots, social card) is
 never hard-coded. On Vercel it comes from `VERCEL_PROJECT_PRODUCTION_URL`,
 which is the `*.vercel.app` domain until a custom domain is added and that
-domain afterwards. Set `NEXT_PUBLIC_SITE_URL` to override it.
+domain afterwards. On Cloudflare Pages it comes from `CF_PAGES_URL`, reduced to
+`project.pages.dev`. Set `NEXT_PUBLIC_SITE_URL` to override either.
 
 `contactEmail` in `src/data/site.ts` is the real inbox
 (`makeitclickpe@gmail.com`); the whole CTA and both mail links point at it.

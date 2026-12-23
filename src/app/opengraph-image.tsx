@@ -17,6 +17,8 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+/* Asked for by the static export (see next.config.ts). It was static already. */
+export const dynamic = "force-static";
 export const alt = "Make It Click — Tu negocio funciona. Tu web también.";
 
 /* Satori renders outside the page, so it cannot read the CSS tokens. These
